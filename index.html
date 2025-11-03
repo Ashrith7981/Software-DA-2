@@ -1,0 +1,103 @@
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simple Food Ordering</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      
+      <nav id="top-nav">
+        <button id="nav-menu" class="nav-btn menu-btn">Menu</button>
+        <button id="nav-cart" class="nav-btn cart-btn">Cart (<span id="cart-count">0</span>)</button>
+        <button id="nav-logout" class="nav-btn logout-btn hidden">Logout</button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Login -->
+      <section id="page-login" class="page">
+        <h2>Login</h2>
+        <form id="login-form">
+          <label>
+            Username
+            <input type="text" id="username" required autocomplete="username" />
+          </label>
+          <label>
+            Password
+            <input type="password" id="password" required autocomplete="current-password" />
+          </label>
+          <button type="submit">Login</button>
+          <p id="login-error" class="error"></p>
+        </form>
+
+        <!-- compact menu shown on the login/home area -->
+        <h3 class="muted" style="margin-top:18px">Featured menu</h3>
+        <div id="menu-list-login" class="menu-grid"></div>
+      </section>
+
+      <!-- Menu -->
+      <section id="page-menu" class="page hidden">
+        <h2>Menu</h2>
+        <div id="menu-list" class="menu-grid"></div>
+      </section>
+
+      <!-- Cart -->
+      <section id="page-cart" class="page hidden">
+        <h2>Your Cart</h2>
+        <div id="cart-items"></div>
+        <div class="cart-summary">
+          <div>Total: <span id="cart-total">$0.00</span></div>
+          <div class="cart-actions">
+            <button id="continue-shopping">Continue Shopping</button>
+            <button id="checkout" class="primary" disabled>Checkout</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Checkout / Billing -->
+      <section id="page-billing" class="page hidden">
+        <h2>Billing</h2>
+        <div id="billing-details"></div>
+        <div class="cart-summary">
+          <div>Subtotal: <span id="billing-subtotal">$0.00</span></div>
+          <div>Tax (10%): <span id="billing-tax">$0.00</span></div>
+          <div class="total">Total: <span id="billing-total">$0.00</span></div>
+        </div>
+        <div class="cart-actions">
+          <button id="back-to-cart">Back to Cart</button>
+          <button id="to-payment" class="primary">Proceed to Payment</button>
+        </div>
+      </section>
+
+      <!-- Payment -->
+      <section id="page-payment" class="page hidden">
+        <h2>Payment</h2>
+        <form id="payment-form">
+          <label>Cardholder name<input type="text" id="card-name" required /></label>
+          <label>Card number<input type="text" id="card-number" required maxlength="19" placeholder="4111 1111 1111 1111"/></label>
+          <label>Expiry<input type="text" id="card-exp" required placeholder="MM/YY" maxlength="5"/></label>
+          <label>CVC<input type="text" id="card-cvc" required maxlength="4"/></label>
+          <div class="cart-summary">Amount to pay: <strong id="pay-amount">$0.00</strong></div>
+          <div class="cart-actions">
+            <button type="button" id="cancel-payment">Cancel</button>
+            <button type="submit" class="primary">Pay</button>
+          </div>
+          <p id="payment-error" class="error"></p>
+        </form>
+      </section>
+
+      <!-- Confirmation -->
+      <section id="page-confirmation" class="page hidden">
+        <h2>Payment Successful</h2>
+        <p id="confirm-msg">Thank you for your order! Your payment was successful.</p>
+        <button id="back-home">Back to Home</button>
+      </section>
+    </main>
+
+
+    <script src="script.js"></script>
+  </body>
+</html>
